@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chez Da Costa - Streaming Premium à Prix Réduit</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0a0a0a 0%, #1a1a2e 100%);
+            color: white;
+            line-height: 1.6;
+        }
+
+        /* NAVIGATION */
+        nav {
+            background: rgba(0, 0, 0, 0.9);
+            padding: 1rem 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 2px solid gold;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: bold;
+            color: gold;
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            transition: color 0.3s;
+            font-weight: 500;
+        }
+
+        .nav-links a:hover {
+            color: gold;
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                flex-direction: column;
+                gap: 1rem;
+                display: none;
+            }
+
+            nav.active .nav-links {
+                display: flex;
+            }
+        }
+
+        /* HEADER/HERO */
+        .hero {
+            text-align: center;
+            padding: 100px 20px;
+            background: linear-gradient(135deg, rgba(212, 175, 55, 0.1) 0%, transparent 100%);
+            animation: fadeInDown 1s ease-out;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            color: gold;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            color: #ddd;
+            margin-bottom: 2rem;
+        }
+
+        .hero .cta-button {
+            background: gold;
+            color: #0a0a0a;
+            padding: 15px 40px;
+            font-size: 1.1rem;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .hero .cta-button:hover {
+            background: #ffd700;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(212, 175, 55, 0.4);
+        }
+
+        /* À PROPOS */
+        #about {
+            padding: 60px 20px;
+            max-width: 1000px;
+            margin: 0 auto;
+            background: rgba(26, 26, 46, 0.5);
+        }
+
+        #about h2 {
+            font-size: 2.5rem;
+            color: gold;
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+
+        #about p {
+            font-size: 1.1rem;
+            margin-bottom: 1rem;
+            line-height: 1.8;
+        }
+
+        /* SERVICES */
+        #services {
+            padding: 60px 20px;
+        }
+
+        #services h2 {
+            font-size: 2.5rem;
+            color: gold;
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .services-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .card {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            padding: 2rem;
+            border: 2px solid gold;
+            border-radius: 10px;
+            text-align: center;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(212, 175, 55, 0.2);
+            border-color: #ffd700;
+        }
+
+        .card img {
+            width: 100%;
+            height: 120px;
+            object-fit: contain;
+            margin-bottom: 1rem;
+        }
+
+        .card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: white;
+        }
+
+        .price {
+            color: gold;
+            font-size: 1.8rem;
+            font-weight: bold;
+            margin: 1rem 0;
+        }
+
+        .card-description {
+            color: #aaa;
+            margin-bottom: 1.5rem;
+        }
+
+        .card button {
+            background: gold;
+            color: #0a0a0a;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s;
+            width: 100%;
+        }
+
+        .card button:hover {
+            background: #ffd700;
+            transform: scale(1.05);
+        }
+
+        /* FORMULAIRE */
+        #contact {
+            padding: 60px 20px;
+            background: rgba(26, 26, 46, 0.5);
+        }
+
+        #contact h2 {
+            font-size: 2.5rem;
+            color: gold;
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .form-container {
+            max-width: 500px;
+            margin: 0 auto;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            padding: 2rem;
+            border-radius: 10px;
+            border: 1px solid gold;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: gold;
+            font-weight: 500;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid gold;
+            border-radius: 5px;
+            background: rgba(0, 0, 0, 0.3);
+            color: white;
+            font-size: 1rem;
+            transition: all 0.3s;
+        }
+
+        input:focus, select:focus {
+            outline: none;
+            background: rgba(0, 0, 0, 0.5);
+            border-color: #ffd700;
+            box-shadow: 0 0 10px rgba(212, 175, 55, 0.3);
+        }
+
+        button.submit-btn {
+            background: gold;
+            color: #0a0a0a;
+            border: none;
+            padding: 15px;
+            width: 100%;
+            font-weight: bold;
+            cursor: pointer;
+            border-radius: 5px;
+            font-size: 1.1rem;
+            transition: all 0.3s;
+        }
+
+        button.submit-btn:hover {
+            background: #ffd700;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(212, 175, 55, 0.4);
+        }
+
+        .form-message {
+            margin-top: 1rem;
+            padding: 1rem;
+            border-radius: 5px;
+            display: none;
+            text-align: center;
+        }
+
+        .form-message.success {
+            background: rgba(34, 197, 94, 0.2);
+            color: #22c55e;
+            border: 1px solid #22c55e;
+            display: block;
+        }
+
+        .form-message.error {
+            background: rgba(239, 68, 68, 0.2);
+            color: #ef4444;
+            border: 1px solid #ef4444;
+            display: block;
+        }
+
+        /* FOOTER */
+        footer {
+            text-align: center;
+            padding: 2rem;
+            background: rgba(0, 0, 0, 0.9);
+            border-top: 2px solid gold;
+            margin-top: 3rem;
+        }
+
+        footer p {
+            color: gold;
+            font-weight: bold;
+        }
+
+        footer a {
+            color: gold;
+            text-decoration: none;
+        }
+
+        footer a:hover {
+            color: #ffd700;
+        }
+
+        /* ANIMATIONS */
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .fade-in {
+            animation: fadeIn 0.6s ease-out;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .hero p {
+                font-size: 1rem;
+            }
+
+            #about h2, #services h2, #contact h2 {
+                font-size: 1.8rem;
+            }
+
+            .services-container {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVIGATION -->
+    <nav>
+        <a href="#" class="logo">💎 Chez Da Costa</a>
+        <ul class="nav-links">
+            <li><a href="#home">Accueil</a></li>
+            <li><a href="#about">À propos</a></li>
+            <li><a href="#services">Services</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <!-- HERO -->
+    <section id="home" class="hero">
+        <h1>Streaming Premium à Prix Réduit</h1>
+        <p>Netflix • Spotify • Disney+ à prix accessibles</p>
+        <a href="#services" class="cta-button">Découvrir nos services</a>
+    </section>
+
+    <!-- À PROPOS -->
+    <section id="about">
+        <h2>À Propos de Chez Da Costa</h2>
+        <p>
+            Bienvenue chez <strong>Chez Da Costa</strong> ! 🎬🎵
+        </p>
+        <p>
+            Nous vous proposons l'accès à vos services de streaming préférés (Netflix, Spotify, Disney+) 
+            à des prix défiant toute concurrence. Notre mission est de rendre le streaming premium accessible à tous.
+        </p>
+        <p>
+            ✨ <strong>Qualité garantie</strong> • 📱 <strong>Service rapide</strong> • 💰 <strong>Prix imbattables</strong>
+        </p>
+    </section>
+
+    <!-- SERVICES -->
+    <section id="services">
+        <h2>Nos Services</h2>
+        <div class="services-container">
+
+            <div class="card">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/0/08/Netflix_2015_logo.svg" alt="Netflix">
+                <h3>Netflix</h3>
+                <p class="card-description">Films et séries illimités</p>
+                <div class="price">3000 FCFA</div>
+                <button onclick="selectService('Netflix', 3000)">Commander</button>
+            </div>
+
+            <div class="card">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/1/19/Spotify_logo_without_text.svg" alt="Spotify">
+                <h3>Spotify Premium</h3>
+                <p class="card-description">Musique sans limite</p>
+                <div class="price">1500 FCFA</div>
+                <button onclick="selectService('Spotify Premium', 1500)">Commander</button>
+            </div>
+
+            <div class="card">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/3/3e/Disney%2B_logo.svg" alt="Disney+">
+                <h3>Disney+</h3>
+                <p class="card-description">Contenu Disney exclusif</p>
+                <div class="price">2500 FCFA</div>
+                <button onclick="selectService('Disney+', 2500)">Commander</button>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- CONTACT / FORMULAIRE -->
+    <section id="contact">
+        <h2>Commander Maintenant</h2>
+        <div class="form-container">
+            <form id="commandeForm" onsubmit="submitForm(event)">
+                <div class="form-group">
+                    <label for="nom">Nom *</label>
+                    <input type="text" id="nom" placeholder="Votre nom" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="prenom">Prénom *</label>
+                    <input type="text" id="prenom" placeholder="Votre prénom" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="numero">Numéro WhatsApp *</label>
+                    <input type="tel" id="numero" placeholder="+225 77 XX XX XX" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="service">Service *</label>
+                    <select id="service" required>
+                        <option value="">Sélectionnez un service</option>
+                        <option value="Netflix">Netflix - 3000 FCFA</option>
+                        <option value="Spotify Premium">Spotify Premium - 1500 FCFA</option>
+                        <option value="Disney+">Disney+ - 2500 FCFA</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="montant">Montant *</label>
+                    <input type="number" id="montant" placeholder="Montant à payer" required>
+                </div>
+
+                <button type="submit" class="submit-btn">Commander via WhatsApp</button>
+                <div id="formMessage" class="form-message"></div>
+            </form>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <p>© 2026 <strong>Chez Da Costa</strong> - Streaming Premium à Prix Réduit</p>
+        <p>📱 Nous contacter: <a href="https://wa.me/2250789520904">WhatsApp</a></p>
+    </footer>
+
+    <script>
+        // Sélectionner un service depuis les cartes
+        function selectService(serviceName, price) {
+            document.getElementById('service').value = serviceName;
+            document.getElementById('montant').value = price;
+            document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Soumettre le formulaire
+        function submitForm(event) {
+            event.preventDefault();
+
+            const nom = document.getElementById('nom').value.trim();
+            const prenom = document.getElementById('prenom').value.trim();
+            const numero = document.getElementById('numero').value.trim();
+            const service = document.getElementById('service').value;
+            const montant = document.getElementById('montant').value;
+
+            // Validation
+            if (!nom || !prenom || !numero || !service || !montant) {
+                showMessage('Veuillez remplir tous les champs !', 'error');
+                return;
+            }
+
+            if (isNaN(montant) || montant <= 0) {
+                showMessage('Montant invalide !', 'error');
+                return;
+            }
+
+            // Message WhatsApp
+            const message = `🎬 Commande Chez Da Costa\n\n` +
+                `👤 Nom: ${nom}\n` +
+                `👤 Prénom: ${prenom}\n` +
+                `📱 Numéro: ${numero}\n` +
+                `🎥 Service: ${service}\n` +
+                `💰 Montant: ${montant} FCFA`;
+
+            // Envoyer via WhatsApp
+            const encodedMessage = encodeURIComponent(message);
+            window.open(`https://wa.me/2250789520904?text=${encodedMessage}`, '_blank');
+
+            // Message de succès
+            showMessage('✅ Redirection vers WhatsApp...', 'success');
+
+            // Réinitialiser le formulaire
+            document.getElementById('commandeForm').reset();
+        }
+
+        // Afficher un message
+        function showMessage(text, type) {
+            const messageDiv = document.getElementById('formMessage');
+            messageDiv.textContent = text;
+            messageDiv.className = `form-message ${type}`;
+            setTimeout(() => {
+                messageDiv.style.display = 'none';
+            }, 5000);
+        }
+
+        // Smooth scroll pour les liens
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+        });
+    </script>
+
+</body>
+</html>
